@@ -1,9 +1,16 @@
 import { ESLint } from "eslint";
-import { describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
+
+const eslint = new ESLint();
+
+// The first lint loads the TypeScript project, which can take longer than one test's 5 seconds on CI.
+beforeAll(async () => {
+  await eslint.lintText("", { filePath: "src/app/page.tsx" });
+}, 60_000);
 
 // Lints made-up code as if it were the given file, to prove the import bans fire.
 async function brokenRules(code: string, filePath: string) {
-  const results = await new ESLint().lintText(code, { filePath });
+  const results = await eslint.lintText(code, { filePath });
   return results.flatMap((result) => result.messages.map((message) => message.ruleId));
 }
 
