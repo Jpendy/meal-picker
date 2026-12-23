@@ -9,7 +9,7 @@ const claudeSdk = {
     "Only src/server/claude.ts calls Claude, so nothing skips the rate limit, spending cap and cost log. Call a function from that file.",
 };
 const database = {
-  group: ["drizzle-orm", "pg", "@neondatabase/*"],
+  group: ["drizzle-orm", "pg", "@neondatabase/*", "@electric-sql/*", "better-auth/adapters/*"],
   message: "Only src/server/db/ talks to the database. Add or call a function there.",
 };
 
@@ -35,7 +35,7 @@ export default defineConfig(
         "error",
         {
           selector:
-            "ImportExpression[source.value=/^(@anthropic-ai|drizzle-orm|pg|@neondatabase)\\b/]",
+            "ImportExpression[source.value=/^(@anthropic-ai|drizzle-orm|pg|@neondatabase|@electric-sql|better-auth\\/adapters)\\b/]",
           message: "Import this statically, from src/server/claude.ts or src/server/db/ only.",
         },
         {

@@ -2,3 +2,6 @@
 # pnpm also fails the install if a dependency has a build script not listed in allowBuilds.
 minimumReleaseAge: 10080
 saveExact: true
+allowBuilds:
+  # Its install script only checks or downloads the binary, which pnpm already installs as a platform package.
+  esbuild: false
