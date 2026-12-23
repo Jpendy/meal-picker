@@ -1,0 +1,33 @@
+{
+  "name": "meal-picker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "check": "pnpm typegen && pnpm run \"/^check:/\" && pnpm build",
+    "check:format": "prettier --check .",
+    "check:lint": "eslint --max-warnings 0 .",
+    "check:types": "tsc",
+    "check:test": "vitest run",
+    "typegen": "next typegen",
+    "build": "next build",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}
