@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "drizzle-kit migrate && next dev",
     "check": "pnpm typegen && pnpm run \"/^check:/\" && pnpm build",
     "check:format": "prettier --check .",
     "check:lint": "eslint --max-warnings 0 .",
@@ -11,9 +11,13 @@
     "check:test": "vitest run",
     "typegen": "next typegen",
     "build": "next build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:generate": "drizzle-kit generate && prettier --write drizzle"
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "better-auth": "1.7.30",
+    "drizzle-orm": "0.45.4",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -24,6 +28,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
     "eslint": "10.17.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
