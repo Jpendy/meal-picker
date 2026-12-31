@@ -1,0 +1,68 @@
+/** The foods on the checklist. People can add their own. All lowercase, as the pantry stores them. */
+export const foodGroups = [
+  {
+    name: "Meat, fish and eggs",
+    foods: [
+      "chicken",
+      "ground beef",
+      "sausage",
+      "bacon",
+      "ham",
+      "fish",
+      "shrimp",
+      "canned tuna",
+      "eggs",
+      "tofu",
+    ],
+  },
+  {
+    name: "Vegetables",
+    foods: [
+      "onions",
+      "garlic",
+      "potatoes",
+      "carrots",
+      "broccoli",
+      "bell peppers",
+      "tomatoes",
+      "spinach",
+      "lettuce",
+      "mushrooms",
+      "zucchini",
+      "green beans",
+      "corn",
+      "peas",
+    ],
+  },
+  {
+    name: "Dairy",
+    foods: [
+      "milk",
+      "butter",
+      "cheddar",
+      "mozzarella",
+      "parmesan",
+      "cream cheese",
+      "sour cream",
+      "yogurt",
+    ],
+  },
+  {
+    name: "Pasta, rice and bread",
+    foods: ["pasta", "rice", "noodles", "bread", "tortillas", "flour"],
+  },
+  {
+    name: "Cans and jars",
+    foods: [
+      "pasta sauce",
+      "canned tomatoes",
+      "black beans",
+      "chickpeas",
+      "broth",
+      "salsa",
+      "coconut milk",
+      "peanut butter",
+      "soy sauce",
+    ],
+  },
+];

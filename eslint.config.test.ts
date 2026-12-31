@@ -56,6 +56,16 @@ describe("src/server/db/", () => {
   });
 });
 
+describe("src/server/claude.ts", () => {
+  const filePath = "src/server/claude.ts";
+  test.each(claudeSdk)("can import %s", async (name) => {
+    await expectAllowed(name, filePath);
+  });
+  test.each(database)("can't import %s", async (name) => {
+    await expectBanned(name, filePath);
+  });
+});
+
 test("a page can import React", async () => {
   await expectAllowed("react", "src/app/page.tsx");
 });

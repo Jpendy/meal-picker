@@ -1,6 +1,16 @@
-import { boolean, index, pgTable, text, timestamp, unique } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  index,
+  integer,
+  numeric,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  unique,
+} from "drizzle-orm/pg-core";
 
-// The tables Better Auth needs. Its adapter finds each column by the property name here, and
+// First, the tables Better Auth needs. Its adapter finds each column by the property name here, and
 // `casing: "snake_case"` gives the database its own names, such as email_verified.
 
 // With the time zone stored, a time reads back the same whatever zone the server runs in.
@@ -71,4 +81,34 @@ export const verification = pgTable(
     ...timestamps,
   },
   (table) => [index().on(table.identifier)],
+);
+
+/** The foods each person has checked off. */
+export const pantryFood = pgTable(
+  "pantry_food",
+  {
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    name: text().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.name] })],
+);
+
+/** Every call to Claude, written before it is sent. The limits and the spending cap count these. */
+export const claudeCall = pgTable(
+  "claude_call",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    model: text().notNull(),
+    inputTokens: integer().notNull(),
+    outputTokens: integer().notNull(),
+    // One token can cost a ten-millionth of a dollar.
+    costUsd: numeric({ precision: 12, scale: 8, mode: "number" }).notNull(),
+    createdAt: time().notNull().defaultNow(),
+  },
+  (table) => [index().on(table.createdAt)],
 );
