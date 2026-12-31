@@ -15,4 +15,6 @@ pnpm dev      # http://localhost:3000
 pnpm check    # every check CI runs
 ```
 
-Signing in needs a Google OAuth client. Copy `.env.example` to `.env.local` and fill it in. The database is [PGlite](https://pglite.dev), Postgres running inside Node, kept in `.pglite/`. `pnpm dev` applies migrations first, and `pnpm db:generate` writes a new one after the schema changes.
+Signing in needs a Google OAuth client. Copy `.env.example` to `.env.local` and fill it in. Meal ideas need an Anthropic API key there too, as `ANTHROPIC_API_KEY`. The tests need neither.
+
+The database is [PGlite](https://pglite.dev), Postgres running inside Node, kept in `.pglite/`. `pnpm dev` applies migrations first, and `pnpm db:generate` writes a new one after the schema changes.

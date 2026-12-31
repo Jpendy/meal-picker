@@ -17,7 +17,7 @@ Choices and their reasons are in `docs/decisions.md`. What to build next is in `
 
 Review covers these.
 
-- `src/server/claude.ts` applies the rate limit and spending cap before each call and logs its cost after.
+- `src/server/claude.ts` logs each call at its highest cost, then applies the rate limit and spending cap before sending it, and corrects the cost after.
 - Claude's answers are parsed with Zod before anything uses them.
 - Unique constraints in the database stop duplicates, not application code.
 - Route files stay thin. The logic lives in plain TypeScript under `src/server/`.
